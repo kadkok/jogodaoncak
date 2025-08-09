@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jogo da Onça 3D — FIX</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='14' font-size='14'%3E🐆%3C/text%3E%3C/svg%3E">
+  <style>html,body{margin:0;height:100%;background:#0a0a0a;color:#e9e9e9;font-family:system-ui}#toast{position:fixed;right:12px;bottom:12px;background:#141414;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;opacity:0;transition:opacity .2s}</style>
+</head>
+<body>
+  <div id="toast"></div>
+  <script type="module">
+    // Load Three from unpkg with ?module to ensure proper CORS/headers
+    import * as THREE from 'https://unpkg.com/three@0.164.0/build/three.module.js?module';
+    const toast = (m)=>{const t=document.getElementById('toast');t.textContent=m;t.style.opacity=1;setTimeout(()=>t.style.opacity=0,1800)};
+    let WebGPURenderer, OrbitControls, RoomEnvironment;
+    try {
+      ({ WebGPURenderer } = await import('https://unpkg.com/three@0.164.0/examples/jsm/renderers/WebGPURenderer.js?module'));
+    } catch(e) { /* ok, fallback later */ }
+    ({ OrbitControls } = await import('https://unpkg.com/three@0.164.0/examples/jsm/controls/OrbitControls.js?module'));
+    ({ RoomEnvironment } = await import('https://unpkg.com/three@0.164.0/examples/jsm/environments/RoomEnvironment.js?module'));
+
+    // Now load the actual game passing the already-loaded deps to avoid re-fetching
+    import { initGameWithDeps } from './game_fix.js';
+    initGameWithDeps({ THREE, OrbitControls, RoomEnvironment, WebGPURenderer });
+  </script>
+</body>
+</html>
